@@ -16,7 +16,7 @@
 
 <Head title={`Hare - ${toolTitle}`} description={caption} />
 
-<div class="max-w-[496px] lg:max-w-5xl">
+<div class="max-w-124 lg:max-w-5xl">
 	<div class="flex items-center gap-4">
 		<h1 class="scroll-m-20 text-4xl font-extrabold tracking-tight lg:text-4xl">{toolTitle}</h1>
 		<span class="text-[36px]">{icon}</span>

@@ -20,7 +20,7 @@
 </script>
 
 <div class={`flex max-w-lg items-center justify-between gap-4`}>
-	<Label class={'w-[66px] sm:w-24'} for={id}
+	<Label class={'w-16.5 sm:w-24'} for={id}
 		><p>{label}</p>
 		{#if subTitle}
 			<p class="mt-1 text-xs">{subTitle}</p>
@@ -31,7 +31,7 @@
 			bindValue = v && v
 		}}
 		value={bindValue}>
-		<Select.Trigger class="data-placeholder:[&>span]:text-primary max-w-[221px] flex-1 justify-end">
+		<Select.Trigger class="data-placeholder:[&>span]:text-primary max-w-55.25 flex-1 justify-end">
 			<span class="pr-2">{bindValue}</span>
 		</Select.Trigger>
 		<Select.Content class="text-left">

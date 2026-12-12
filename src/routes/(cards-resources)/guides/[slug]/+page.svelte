@@ -11,4 +11,4 @@
 	})
 </script>
 
-<img class="mx-auto w-full max-w-[496px] lg:max-w-max" alt="error" src="/hare.gif" />
+<img class="mx-auto w-full max-w-124 lg:max-w-max" alt="error" src="/hare.gif" />

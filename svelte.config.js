@@ -22,7 +22,7 @@ const config = {
 		adapter: adapter(),
 
 		prerender: {
-			entries: ["/", "/config", "/disclaimer", "/resources", "/resources/ledger", "/tools", "/resources/guides", "/guides", "/guides/[slug]", "/tools/creator", "/tools/decorator", "/tools/pinger"]
+			entries: ["/", "/config", "/disclaimer", "/resources", "/tools", "/resources/guides", "/guides", "/guides/[slug]", "/tools/creator", "/tools/decorator", "/tools/pinger"]
 		}
 	},
 };

@@ -14,10 +14,10 @@
 
 <button onclick={() => (mobileOpen = !mobileOpen)} class="flex w-full justify-between md:hidden">
 	<div class="flex items-center gap-2">
-		<Table2 class="h-4 w-4" />
+		<Table2 class="size-4" />
 		<p class="font-semibold">Contents</p>
 	</div>
-	<ChevronDown class="h-4 w-4 transition-transform" />
+	<ChevronDown class="size-4 transition-transform" />
 </button>
 
 <aside

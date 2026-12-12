@@ -30,7 +30,7 @@
 		</div>
 	</div>
 	<div class="col-span-full mx-auto max-lg:hidden lg:col-span-6">
-		<picture class="w-[512px]">
+		<picture class="w-128">
 			<source srcset="hare2.webp" type="image/webp" />
 			<source srcset="hare2.jpg" type="image/jpeg" />
 			<img src="hare2.jpg" alt="Hare" />

@@ -34,7 +34,7 @@
 
 <div
 	bind:this={terminal}
-	class="focus-visible:ring-ringy border-input bg-secondary ring-offset-background inline-block w-full max-w-[496px] flex-1 gap-4 rounded-md border px-3 py-2 font-mono text-sm font-medium whitespace-pre-wrap lg:max-w-5xl">
+	class="focus-visible:ring-ringy border-input bg-secondary ring-offset-background inline-block w-full max-w-124 flex-1 gap-4 rounded-md border px-3 py-2 font-mono text-sm font-medium whitespace-pre-wrap lg:max-w-5xl">
 	{#if info && info.length > 0}
 		{#each info as { text, color }, i (i)}
 			<p class={`my-0.5 ${color ? `text-${color}-400` : ''}`}>{text}</p>
