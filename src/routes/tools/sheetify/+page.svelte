@@ -31,6 +31,7 @@
 		downloadable = false
 		const regexContainer = /container=[^/&]+/
 		const regexNation = /nation=[^/&]+/
+		const regexBareDomain = /^https:\/\/www\.nationstates\.net\/?$/
 
 		content = []
 
@@ -44,6 +45,8 @@
 				modifiedLink = modifiedLink.replace(regexContainer, `container=${nation_formatted}`)
 			} else if (regexNation.test(link)) {
 				modifiedLink = modifiedLink.replace(regexNation, `nation=${nation_formatted}`)
+			} else if (regexBareDomain.test(link.trim())) {
+				modifiedLink = `${link.trim().replace(/\/$/, '')}/nation=${nation_formatted}`
 			} else {
 				if (link.includes('page=')) {
 					modifiedLink = link.replace(/page=/, `nation=${nation_formatted}/container=${nation_formatted}/page=`)
