@@ -1,4 +1,3 @@
-<!-- @migration-task Error while migrating Svelte code: `<th>` is invalid inside `<table>` -->
 <script lang="ts">
 	import { onMount } from 'svelte'
 	import ToolContent from '$lib/components/ToolContent.svelte'
@@ -12,7 +11,7 @@
 	const utcMinus7Date = new Date(currentDate.getTime() - 7 * 60 * 60 * 1000)
 	utcMinus7Date.setDate(utcMinus7Date.getDate() - 1)
 	const date = utcMinus7Date.toISOString().slice(0, 10)
-	const validHeaders = ['Name', 'S1', 'S2', 'S3', 'S4', '👍']
+	const validHeaders = ['Name', 'S1', 'S2', 'S3', 'S4', 'S5', '👍']
 	let counts: string | any[] = $state([])
 	onMount(async () => {
 		domain = `https://www.nationstates.net`
@@ -27,6 +26,7 @@
 		let s2s = json.filter(entry => entry.S2 === true)
 		let s3s = json.filter(entry => entry.S3 === true)
 		let s4s = json.filter(entry => entry.S4 === true)
+		let s5s = json.filter(entry => entry.S5 === true)
 		counts = [
 			...counts,
 			{
@@ -44,6 +44,10 @@
 			{
 				ratio: `${s4s.filter(entry => entry.exists === true).length}/${s4s.length}`,
 				pctg: ((s4s.filter(entry => entry.exists === true).length / s4s.length) * 100).toFixed(2),
+			},
+			{
+				ratio: `${s5s.filter(entry => entry.exists === true).length}/${s5s.length}`,
+				pctg: ((s5s.filter(entry => entry.exists === true).length / s5s.length) * 100).toFixed(2),
 			},
 		]
 	})
@@ -89,7 +93,9 @@
 							class="underline"
 							rel="noreferrer noopener"
 							target="_blank"
-							href={`https://nationstates.net/nation=${change.name}`}>{change.name}</a>
+							href={`https://nationstates.net/nation=${change.name}`}>
+							{change.name}
+						</a>
 						(
 						{#await json.find(nation => nation.name === change.name) then nation}
 							{#if nation && (nation.S1 || nation.S2 || nation.S3 || nation.S4)}
@@ -97,26 +103,37 @@
 										class="mx-0 underline"
 										rel="noreferrer noopener"
 										target="_blank"
-										href={`https://nationstates.net/page=deck/card=${nation.id}/season=1`}>S1</a
-									>{/if}
+										href={`https://nationstates.net/page=deck/card=${nation.id}/season=1`}>
+										S1
+									</a>{/if}
 								{#if nation.S2}<a
 										class="mx-0 underline"
 										rel="noreferrer noopener"
 										target="_blank"
-										href={`https://nationstates.net/page=deck/card=${nation.id}/season=2`}>S2</a
-									>{/if}
+										href={`https://nationstates.net/page=deck/card=${nation.id}/season=2`}>
+										S2
+									</a>{/if}
 								{#if nation.S3}<a
 										class="mx-0 underline"
 										rel="noreferrer noopener"
 										target="_blank"
-										href={`https://nationstates.net/page=deck/card=${nation.id}/season=3`}>S3</a
-									>{/if}
+										href={`https://nationstates.net/page=deck/card=${nation.id}/season=3`}>
+										S3
+									</a>{/if}
 								{#if nation.S4}<a
 										class="mx-0 underline"
 										rel="noreferrer noopener"
 										target="_blank"
-										href={`https://nationstates.net/page=deck/card=${nation.id}/season=3`}>S4</a
-									>{/if}
+										href={`https://nationstates.net/page=deck/card=${nation.id}/season=4`}>
+										S4
+									</a>{/if}
+								{#if nation.S5}<a
+										class="mx-0 underline"
+										rel="noreferrer noopener"
+										target="_blank"
+										href={`https://nationstates.net/page=deck/card=${nation.id}/season=5`}>
+										S5
+									</a>{/if}
 							{/if}
 						{/await}
 						legendary) has {change.new === true ? 'restored!' : 'ceased to exist...'}
@@ -140,34 +157,40 @@
 				{#each validHeaders as header}
 					<th
 						onclick={() => sort(`${header}`)}
-						class={`h-12 p-2 font-semibold md:p-4 ${header.includes('S') ? 'underline' : ''}`}>{header}</th>
+						class={`h-12 p-2 font-semibold md:p-4 ${header.includes('S') ? 'underline' : ''}`}>
+						{header}
+					</th>
 				{/each}
 			</tr>
 		</thead>
 		<tbody>
 			{#each json as nation}
-				<tr class="border border-b-1 border-black">
+				<tr class="border border-b border-black">
 					<td class="text-xs">{nation.id}</td>
-					<td class="w-[150px] p-2 text-xs break-words break-all whitespace-normal md:w-auto md:p-4 md:text-base">
-						<a class="underline" rel="noreferrer noopener" target="_blank" href={`${domain}/nation=${nation.name}/`}
-							>{nation.name}</a>
+					<td class="w-37.5 p-2 text-xs wrap-break-word break-all whitespace-normal md:w-auto md:p-4 md:text-base">
+						<a class="underline" rel="noreferrer noopener" target="_blank" href={`${domain}/nation=${nation.name}/`}>
+							{nation.name}
+						</a>
 					</td>
-					{#each [1, 2, 3, 4] as season}
+					{#each [1, 2, 3, 4, 5] as season}
 						{#if nation[`S${season}`] === true}
 							<td class="p-2 md:p-4">
 								<a
 									rel="noreferrer noopener"
 									target="_blank"
-									href={`${domain}/page=deck/card=${nation.id}/season=${season}`}><Check color="green" /></a>
+									href={`${domain}/page=deck/card=${nation.id}/season=${season}`}>
+									<Check color="green" />
+								</a>
 							</td>
 						{:else}
 							<td class="p-2 md:p-4"><X color="red" /></td>
 						{/if}
 					{/each}
 					{#if nation.exists === true}
-						<td class="p-2 md:p-4"
-							><a rel="noreferrer noopener" target="_blank" href={`${domain}/nation=${nation.name}/`}
-								><Check color="green" /></a>
+						<td class="p-2 md:p-4">
+							<a rel="noreferrer noopener" target="_blank" href={`${domain}/nation=${nation.name}/`}>
+								<Check color="green" />
+							</a>
 						</td>
 					{:else}
 						<td class="p-2 md:p-4"><X color="red" /></td>
