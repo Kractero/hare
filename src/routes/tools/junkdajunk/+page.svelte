@@ -314,9 +314,7 @@
 		const newInfo = []
 
 		newInfo.push({
-			text: classicMode
-				? `Initiating JunkDaJunk with ${checkMode} ${mode}`
-				: `Initiating JunkDaJunk with Rules`,
+			text: classicMode ? `Initiating JunkDaJunk with ${checkMode} ${mode}` : `Initiating JunkDaJunk with Rules`,
 		})
 
 		const regionalWhitelist =
@@ -934,7 +932,9 @@
 					downloadable = false
 					dialogOpen = false
 					onSubmit(e)
-				}}>Continue</AlertDialog.Action>
+				}}>
+				Continue
+			</AlertDialog.Action>
 		</AlertDialog.Footer>
 	</AlertDialog.Content>
 </AlertDialog.Root>
@@ -1009,7 +1009,7 @@
 				type="multiple"
 				bind:bindValue={skipseason}
 				id="skipseason"
-				items={['1', '2', '3', '4']}
+				items={['1', '2', '3', '4', '5']}
 				label="Skip Seasons?" />
 			<FormInput label={'Process Up To'} bind:bindValue={junkUpTo} id="junkUpTo" required={true} />
 			<FormSelect
