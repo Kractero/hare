@@ -297,7 +297,7 @@
 			type="multiple"
 			bind:bindValue={localStorageObject.junkdajunkOmittedSeasons}
 			id="skipseason"
-			items={['1', '2', '3', '4']}
+			items={['1', '2', '3', '4', '5']}
 			label="Skip Seasons?" />
 		<FormCheckbox bind:checked={localStorageObject.junkdajunkExnation} id="skipexnation" label="Skip Exnation" />
 		<!-- <FormInput
