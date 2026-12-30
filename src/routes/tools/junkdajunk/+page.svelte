@@ -14,6 +14,7 @@
 	import * as AlertDialog from '$lib/components/ui/alert-dialog'
 	import Button from '$lib/components/ui/button/button.svelte'
 	import { cardListEntryMatches, parseCardList } from '$lib/helpers/cardList'
+	import { CARD_SEASONS } from '$lib/helpers/seasons'
 	import { giftCard } from '$lib/helpers/gift'
 	import { parseXML, sleep } from '$lib/helpers/parser'
 	import {
@@ -79,7 +80,7 @@
 		cards?: Array<{ id: number }>
 	}
 
-	const cardSeasons = ['1', '2', '3', '4']
+	const cardSeasons = CARD_SEASONS
 
 	$effect(() => {
 		if (rulesLoaded) localStorage.setItem('junkdajunkRules', JSON.stringify(rules))
@@ -1009,7 +1010,7 @@
 				type="multiple"
 				bind:bindValue={skipseason}
 				id="skipseason"
-				items={['1', '2', '3', '4', '5']}
+				items={CARD_SEASONS}
 				label="Skip Seasons?" />
 			<FormInput label={'Process Up To'} bind:bindValue={junkUpTo} id="junkUpTo" required={true} />
 			<FormSelect

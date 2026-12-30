@@ -10,6 +10,7 @@
 	import Button from '$lib/components/ui/button/button.svelte'
 	import { Toaster } from '$lib/components/ui/sonner'
 	import { defaultPrices } from '$lib/helpers/utils'
+	import { CARD_SEASONS } from '$lib/helpers/seasons'
 	import { setMode } from 'mode-watcher'
 	import { toast } from 'svelte-sonner'
 
@@ -297,7 +298,7 @@
 			type="multiple"
 			bind:bindValue={localStorageObject.junkdajunkOmittedSeasons}
 			id="skipseason"
-			items={['1', '2', '3', '4', '5']}
+			items={CARD_SEASONS}
 			label="Skip Seasons?" />
 		<FormCheckbox bind:checked={localStorageObject.junkdajunkExnation} id="skipexnation" label="Skip Exnation" />
 		<!-- <FormInput
